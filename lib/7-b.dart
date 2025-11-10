@@ -1,99 +1,66 @@
 import 'package:flutter/material.dart';
 
-void main(){
-  runApp(Myapp());
-}
+void main() => runApp(MyApp());
 
-class Myapp extends StatelessWidget{
-
-    @override
-    Widget build(BuildContext context){
-      return MaterialApp(
-        home:Scaffold(
-          appBar:AppBar(title:Text("Form")),
-          body: Center(
-            child:Container(
-              width: 250,
-              decoration: BoxDecoration(
-                color: Colors.grey[200],
-                borderRadius: BorderRadius.circular(10)
-              ),
-              child: SimpleForm(),
-            )
-        )
-        )
-      );
-    }
-}
-
-class SimpleForm extends StatefulWidget{
+class MyApp extends StatelessWidget {
   @override
-  State<SimpleForm> createState() => _SimpleFormState();
+  Widget build(BuildContext context) {
+    return MaterialApp(home: MyForm());
+  }
 }
 
-class _SimpleFormState extends State<SimpleForm>{
+class MyForm extends StatefulWidget {
+  @override
+  State<MyForm> createState() => MyFormState();
+}
 
-    final _formkey = GlobalKey<FormState>();
-    final _name = TextEditingController();
-    final _email =TextEditingController();
-    final _mobileNo = TextEditingController();
+class MyFormState extends State<MyForm> {
+  final formKey = GlobalKey<FormState>(); // Helps identify & manage form state
 
-    @override
-    Widget build(BuildContext context){
+  // Controllers (optional: used to get the text later)
+  final nameCtrl = TextEditingController();
+  final emailCtrl = TextEditingController();
 
-      return Form(
-      key: _formkey,
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          TextFormField(
-            controller: _name,
-            decoration: InputDecoration(labelText: "Name:"), 
-            validator : (v) {
-              if(v==null || v.isEmpty ){
-                return "Please enter name";
-              } else {return null;}
-            } ,
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: Text("Simple Form")),
+      body: Padding(
+        padding: EdgeInsets.all(16),
+        child: Form(
+          key: formKey, // Connect form to GlobalKey
+          child: Column(
+            children: [
+              TextFormField(
+                controller: nameCtrl,
+                decoration: InputDecoration(labelText: "Name"),
+                validator: (value) =>
+                    value == null || value.isEmpty ? 'Enter your name' : null,
+              ),
+              TextFormField(
+                controller: emailCtrl,
+                decoration: InputDecoration(labelText: "Email"),
+                validator: (value) {
+                  if (value == null || value.isEmpty) return 'Enter email';
+                  if (!value.contains('@gmail.com')) return 'Enter valid email';
+                  return null;
+                },
+              ),
+              SizedBox(height: 20),
+              ElevatedButton(
+                child: Text("Submit"),
+                onPressed: () {
+                  if (formKey.currentState!.validate()) {
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      SnackBar(content: Text("Form Submitted!")),
+                    );
+                  }
+                },
+              ),
+            ],
           ),
-          //SizedBox(height: 10),
-          TextFormField(
-            controller: _email,
-            decoration: InputDecoration(labelText: "Email:"),
-            validator: (v){
-              if(v==null || v.isEmpty){
-                return "Please enter email";
-              }else if(!v.contains('@')){
-                return "Please enter valid email";
-              } else{
-                return null;
-              }
-            },
-          ),
-          //SizedBox(height: 10),
-          TextFormField(
-            controller: _mobileNo,
-            decoration: InputDecoration(labelText: "Mobile No:"),
-            validator: (v){
-              if(v==null || v.isEmpty){
-              return "Please enter mobile no";
-              } else if(v.length!=10){
-                return "Please enter valid mobile no";
-              }else{
-                return null;
-              }
-            },
-          ),
-          SizedBox(height: 20),
-          ElevatedButton(
-            child: Text("Submit"),
-            onPressed: (){
-              if (_formkey.currentState!.validate()) {
-                  print("Form submitted");
-              }
-            },
-          )
-        ],
-      )
-      );
-    }
+        ),
+      ),
+    );
+  }
 }

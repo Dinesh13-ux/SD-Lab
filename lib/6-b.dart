@@ -14,7 +14,7 @@ class Myapp extends StatelessWidget{
         scaffoldBackgroundColor: Colors.black,
         appBarTheme: AppBarTheme(
           backgroundColor: Colors.white,
-          titleTextStyle: TextStyle(fontSize: 22,fontWeight: FontWeight.bold,color: Colors.black)
+          titleTextStyle: TextStyle(color: Colors.black)
         ),
         textTheme:TextTheme( 
           bodyLarge:TextStyle(fontSize: 20,color:Colors.blue)
@@ -31,7 +31,7 @@ class Homescreen extends StatelessWidget{
   Widget build(BuildContext context){
 
       return Scaffold(
-        appBar: AppBar(title:Text("HomeScreen"),centerTitle: true),
+        appBar: AppBar(title:Text("Home Screen"),centerTitle: true),
         body:Center(
           child:Center(
              child: Text("Hello World!!",style: Theme.of(context).textTheme.bodyLarge)

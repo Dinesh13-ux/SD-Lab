@@ -1,65 +1,51 @@
 import 'package:flutter/material.dart';
 
-void main(){
-  runApp(Myapp());
-}
+void main() => runApp(MyApp());
 
-class Myapp extends StatelessWidget{
-
-    @override
-    Widget build(BuildContext context){
-      return MaterialApp(
-        home:Scaffold(
-          appBar:AppBar(title:Text("Form")),
-          body: Center(
-            child:Container(
-              width: 250,
-              decoration: BoxDecoration(
-                color: Colors.grey[200],
-                borderRadius: BorderRadius.circular(10)
-              ),
-              child: SimpleForm(),
-            )
-        )
-        )
-      );
-    }
-}
-
-class SimpleForm extends StatefulWidget{
+class MyApp extends StatelessWidget {
   @override
-  State<SimpleForm> createState() => _SimpleFormState();
+  Widget build(BuildContext context) {
+    return MaterialApp(home: MyForm());
+  }
 }
 
-class _SimpleFormState extends State<SimpleForm>{
+class MyForm extends StatefulWidget {
+  @override
+  State<MyForm> createState() => MyFormState();
+}
 
-    @override
-    Widget build(BuildContext context){
-
-      return Form(
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          TextFormField(
-            decoration: InputDecoration(labelText: "Name:"),
+class MyFormState extends State<MyForm> {
+  
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: Text("Simple Form")),
+      body: Center(
+        child: Form(
+           // Connect form to GlobalKey
+          child: Column(
+            children: [
+              TextFormField(
+                decoration: InputDecoration(labelText: "Name"),
+              ),
+              TextFormField(
+                decoration: InputDecoration(labelText: "Email"),
+                
+              ),
+              SizedBox(height: 20),
+              ElevatedButton(
+                child: Text("Submit"),
+                onPressed: () {
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      SnackBar(content: Text("Form Submitted!")),
+                    );
+                  
+                },
+              ),
+            ],
           ),
-          //SizedBox(height: 10),
-          TextFormField(
-            decoration: InputDecoration(labelText: "Email:"),
-          ),
-          //SizedBox(height: 10),
-          TextFormField(
-            decoration: InputDecoration(labelText: "Mobile No:"),
-          ),
-          SizedBox(height: 20),
-          ElevatedButton(
-            child: Text("Submit"),
-            onPressed: (){
-              print("Form Submitted successfully");
-            },
-          )
-        ],
+        ),
       )
-      );
-    }
+    );
+  }
 }

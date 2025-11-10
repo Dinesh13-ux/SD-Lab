@@ -17,8 +17,6 @@ class Myapp extends StatelessWidget{
       body:Center(
         child:Row(
           mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-          //MainAxisAlignment : horizontal
-          //CrossAxisAlignment : vertical
           children: [
             Row(
               children:[
@@ -27,8 +25,6 @@ class Myapp extends StatelessWidget{
               ]
             ),
             Column(
-              //MainAxisAlignment: Vertical
-              //CrossAxisAlignment: Horizontal 
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 Container(color:Colors.red,width: 50,height: 50),
@@ -41,9 +37,9 @@ class Myapp extends StatelessWidget{
                 Container(color: Colors.red,width: 70,height: 70),
                 Container(color: Colors.blue,width: 60,height: 60),
                 Container(color: Colors.green,width: 50,height: 50,child:Text("I am at the Top"))
-              ],
+              ]
             )
-          ],
+          ]
         )
       )
     )
