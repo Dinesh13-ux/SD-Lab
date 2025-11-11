@@ -20,6 +20,7 @@ class Myapp extends StatelessWidget{
             children: [
               Text("Hello world"),
               Image.network('https://picsum.photos/200/300'),
+              Image.asset('assets/Screenshot 2025-03-02 155818.png'),
               // if want a image from local system . use Image.assest() . initially, move the image in project folder
               Container(
                 color: Colors.blue,

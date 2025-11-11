@@ -20,23 +20,14 @@ class Myapp extends StatelessWidget{
           bodyLarge:TextStyle(fontSize: 20,color:Colors.blue)
           )
       ),
-      home:Homescreen()
-    );
-  }
-}
-
-class Homescreen extends StatelessWidget{
-
-  @override
-  Widget build(BuildContext context){
-
-      return Scaffold(
+      home:Scaffold(
         appBar: AppBar(title:Text("Home Screen"),centerTitle: true),
         body:Center(
           child:Center(
              child: Text("Hello World!!",style: Theme.of(context).textTheme.bodyLarge)
         )
         )
-      );
+      )
+    );
   }
 }
